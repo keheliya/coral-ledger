@@ -1,87 +1,134 @@
+<div align="center">
+
 # Coral Ledger
 
-An offline Coral Island progress tracker that turns your saves into a dense collection dashboard, day planner, and quest guide.
+**Know what’s left. Plan what’s next.**
 
-Requires Python 3.10+ on Linux (including Steam Deck). Clone the project and run it after saving:
+A save-powered companion for [**Coral Island**](https://store.steampowered.com/app/1158160/Coral_Island/): collection progress, daily planning, and quest instructions in one local dashboard.
+
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](#quick-start)
+[![Linux & Steam Deck](https://img.shields.io/badge/Linux_%26_Steam_Deck-supported-173b45)](#compatibility)
+[![Offline](https://img.shields.io/badge/works-offline-237b68)](#what-you-can-do)
+[![Read-only saves](https://img.shields.io/badge/saves-read_only-237b68)](#does-it-change-my-save)
+[![GitHub stars](https://img.shields.io/github/stars/keheliya/coral-ledger?style=flat&color=edbf73)](https://github.com/keheliya/coral-ledger/stargazers)
+
+[Quick start](#quick-start) · [Try the demo](#try-it-without-a-save) · [Screenshots](#see-it-in-action) · [Report a problem](https://github.com/keheliya/coral-ledger/issues/new/choose) · [Coral Island on Steam](https://store.steampowered.com/app/1158160/Coral_Island/)
+
+</div>
+
+![Coral Ledger collection dashboard showing caught, donated, offered and shipped progress, with compact item tables](docs/screenshots/dashboard.png)
+
+*Actual generated pages, shown with fictional demo progress. Screenshots contain no player save data.*
+
+Caught it. Donated it. But did you ship it?
+
+Coral Ledger reads your saved progress and puts those answers side by side. Find the fish you still need, compare crops for the days left in the season, and open instructions for an active quest—without maintaining another checklist by hand.
+
+## What you can do
+
+| Your next question | Coral Ledger’s answer |
+| --- | --- |
+| **What’s missing from my collection?** | Caught, donated, offered and shipped history across fish, insects, ocean critters, artifacts, fossils and gems. |
+| **What should I fish for today?** | Routes filtered by season, date, weather and time, ranked by unfinished collection goals. |
+| **What can I still grow this season?** | Crop comparisons using growth time, regrowth, seed costs, town-rank stock and remaining harvests. |
+| **How do I finish this quest?** | Buttons beside active records open cached steps, materials, locations and source links. Uncertain mappings are labeled. |
+| **What else is progressing?** | Achievement flags, museum counts, learned recipes, travel unlocks and lifetime shipping/crafting totals. |
+| **What do I need later?** | An offline reference for altar offerings, town attractions and ocean seed recipes. |
+
+**Local by design.** Your save stays on your computer. Generating the dashboard needs only Python’s standard library; there is no account, hosted backend, runtime package install or analytics. Optional source links open external websites when you click them.
+
+## Quick start
+
+**Requirements:** Python 3.10+ and Linux, including Steam Deck Desktop Mode. See [compatibility](#compatibility) for save-format support.
 
 ```sh
-git clone git@github.com:keheliya/coral-ledger.git ~/coral-ledger
-cd ~/coral-ledger
-```
-
-Run this command after saving, or from a scheduler:
-
-```sh
+git clone https://github.com/keheliya/coral-ledger.git
+cd coral-ledger
 python3 update.py
+xdg-open index.html
 ```
 
-It runs entirely offline using Python's standard library. It reads the newest `ManualSave*.sav`, `MidDayAutoSave.sav`, or `EndOfDayAutoSave.sav` in the installed game's `World_0` directory. It ignores `Singleplayer.sav` and other metadata files. The newest file is chosen by modification time. The game save is never modified.
+No Git? [Download the source ZIP](https://github.com/keheliya/coral-ledger/archive/refs/heads/main.zip), extract it, open a terminal in the extracted folder, then run the last two commands.
 
-Open `index.html`, `planner.html`, `story.html`, or `reference.html`. Refresh an already-open browser tab after an update. Changes in unsaved gameplay cannot be detected.
-
-## Change detection and publication
-
-- `UNCHANGED` means the save SHA-256 and all code/reference inputs match the last successful update and the output hashes still match. Page timestamps are left alone.
-- `UPDATED` means a new complete generation was built and published. A code or reference-data change also triggers a rebuild even if the save is unchanged.
-- `SKIP` means another updater holds the lock. Concurrent runs do not publish competing generations.
-- `ERROR` exits with status 1. A save that is truncated, changes during analysis, or uses an unsupported format is rejected before publication. Previous pages stay available. The next scheduled run retries.
-
-The updater builds in an isolated temporary directory, checks the save again, then switches `.current` atomically. The public HTML/JSON files are symlinks through that pointer. `.generations` retains the current and previous successful generations. Keep these hidden directories when copying the dashboard folder. Individual HTML files are self-contained, but links between tabs require the other HTML files alongside them.
-
-`update-state.json` records the successfully analyzed save path/hash, build-input hashes, output hashes and update time. `guide-coverage.json` identifies cached walkthroughs, mail references, heart-event references and unmapped active records. Do not manually edit generated files. Update the reference JSON or builder scripts instead.
-
-## Options
+The default save location is Steam’s Coral Island Proton prefix, `World_0`. Coral Ledger picks the newest manual, midday or end-of-day gameplay save. If your installation is elsewhere:
 
 ```sh
-# Force regeneration, for example after troubleshooting.
-python3 update.py --force
-
-# Follow a different world directory.
-python3 update.py --save-dir /path/to/World_1
-
-# Follow only a particular save, even when an autosave is newer.
-python3 update.py --save /path/to/ManualSave0.sav
-
-# Generate an independent preview without replacing the main pages.
-python3 update.py --output /tmp/coral-ledger-preview --verbose
+python3 update.py --save-dir "/path/to/SaveGames/World_0"
+# Or choose one particular save:
+python3 update.py --save "/path/to/ManualSave0.sav"
 ```
 
-The default path is constructed from the current user's home directory. Run as the user who owns your game saves. `--save-dir` and `--save` are mutually exclusive. The command works from any working directory and requires no virtual environment, browser or web access.
+**Play → save → run the updater → refresh the dashboard.** Unchanged saves are skipped. You can also [automate updates every five minutes](docs/usage.md#cron).
 
-## Cron
+## Try it without a save
 
-If cron is installed and running, add this with `crontab -e` to check every five minutes:
-
-```cron
-*/5 * * * * /usr/bin/python3 "$HOME/coral-ledger/update.py" >> "$HOME/coral-ledger/update.log" 2>&1
-```
-
-Install and enable cron separately if your system does not provide it. Sample user-systemd units are provided in `scheduling/` as an alternative. To install and enable those units:
+Want to see how it works first? After cloning or extracting the source:
 
 ```sh
-mkdir -p ~/.config/systemd/user
-cp ~/coral-ledger/scheduling/coral-ledger.service ~/.config/systemd/user/
-cp ~/coral-ledger/scheduling/coral-ledger.timer ~/.config/systemd/user/
-systemctl --user daemon-reload
-systemctl --user enable --now coral-ledger.timer
+python3 scripts/build_demo.py
+xdg-open demo-output/index.html
 ```
 
-The timer runs while your user systemd session is active, with an initial check after one minute and another five minutes after each run. It does not wake a suspended Deck. View logs with `journalctl --user -u coral-ledger.service`; stop it with `systemctl --user disable --now coral-ledger.timer`. Use either cron or the timer. Scheduling is opt-in. Adjust paths in the examples if you cloned elsewhere.
+This builds the same dashboard with a fictional farm and progress. It never reads a game save. Explore filters, change the planner’s date, or open a quest walkthrough.
 
-## Offline reference coverage
+## See it in action
 
-The folder includes the item and donation registries, fish routes and date windows, land crops and shop stock, achievement definitions and English text, quest walkthroughs, mail records and heart-event triggers. It also includes all 32 cached offering bundles, town attraction materials, and underwater seed recipes, rendered in `reference.html`.
+### Plan a useful day
 
-Later guardian, museum, ocean, town-development and expedition guides are cached now. Newly active mail quests and supported heart-event helpers get instructions derived from their cached records. A previously unseen or ambiguous internal quest ID remains visible with an explicit “unmapped” notice rather than fabricated steps or a failed update. `reference-sources.json` lists provenance and cache checksums. External source links need internet only if you choose to open them; the scheduled script never follows them.
+Find available fish with unfinished goals, then compare crops that can mature before the season ends. Weather and time controls let you explore another day’s possibilities.
 
-This is a frozen reference catalog, not a live wiki mirror. A game update introducing new items, requirements or save serialization needs a deliberate cache/parser update. The parser currently validates save format **252**. Unknown formats fail safely. Some internal quest-to-guide mappings remain provisional and are labeled. Saved completion flags and historical counts are used; current inventory and Steam account achievement unlocks are not inferred.
+![Day planner showing summer fishing priorities, available routes and crop profitability](docs/screenshots/planner.png)
 
-## Verification
+### Get the next steps for a quest
 
-```sh
-python3 test_update.py
-```
+Open **How to complete** for instructions, supplies and references. Guides distinguish verified steps, internal helper records and uncertain matches.
 
-Tests build temporary snapshots with network sockets disabled, verify unchanged-save skipping, newer autosave selection, changed date/weather/rank/catches/shipping, failed-save preservation, locking, output repair, force rebuild, generation retention, future quest transitions, donation/achievement totals and HTML escaping. The source save's hash is checked before and after.
+![Free the Water Giant walkthrough opened over the story dashboard, with ordered steps and a source link](docs/screenshots/quest-guide.png)
 
-Use `update.py` as the entry point; the remaining builders operate on prepared data in a staging directory.
+<details>
+<summary><strong>See the story and achievements dashboard</strong></summary>
+
+![Story and achievements page with active quest buttons and achievement progress](docs/screenshots/story.png)
+
+Saved completion flags remain visible even when a counter disagrees with observed progress.
+
+</details>
+
+## Compatibility
+
+| Area | Current support |
+| --- | --- |
+| Operating system | Linux / Steam Deck. Native Windows and macOS execution are not supported yet; the updater uses Linux file locking. |
+| Save format | **252**. Unsupported formats fail before replacing your current dashboard. |
+| Game installation | The default path targets Steam/Proton. Other save locations can be selected with `--save-dir` or `--save`. |
+| Reference data | Cached game data and guides from December 10, 2026. Later game updates can change requirements. |
+| Multiplayer | Not validated. The project currently follows one world’s saved progress. |
+
+A saved catch does not establish what is in your backpack now. Fishing-area access, equipment and Steam account unlocks are not inferred. Crop profits use base-quality direct sales without fertilizer, mastery bonuses or artisan processing. The planner and guides explain these limits in context.
+
+## Does it change my save?
+
+**No.** Coral Ledger reads the file and writes its own HTML/JSON output. It does not edit your save or inject anything into the game.
+
+Updates are built separately before publication. Incomplete, changing or unsupported saves leave the previous dashboard available. Generated snapshots and source saves are excluded from Git by default.
+
+## Help make it better
+
+Found a missing quest, an incorrect fish window, or a different save layout? [Open an issue](https://github.com/keheliya/coral-ledger/issues/new/choose). Include your game version, platform and the specific mismatch. **Please don’t attach your full save or unredacted personal data to a public issue.**
+
+Contributions that make the biggest difference:
+
+- Verified quest instructions with source links.
+- Save-format compatibility and portable installation.
+- Better accessibility and Steam Deck usability.
+- Reproducible tests using fictional or sanitized fixtures.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development and screenshot instructions. If Coral Ledger earns a place in your daily routine, a star helps other players find it.
+
+## Credits
+
+Coral Ledger is an unofficial community companion for [Coral Island by Stairway Games](https://store.steampowered.com/app/1158160/Coral_Island/). It is not affiliated with or endorsed by the game’s developers or publishers.
+
+Reference data comes from [Coral Guide](https://coral.guide/) and its [extracted game-data project](https://github.com/koenigderluegner/coral-island-guide). Walkthroughs link their wiki and guide sources individually. See [reference-sources.json](reference-sources.json) for provenance. Third-party game data and trademarks remain with their respective owners.
+
+[Advanced usage & scheduling](docs/usage.md) · [Contributor guide](CONTRIBUTING.md) · [Issues](https://github.com/keheliya/coral-ledger/issues)

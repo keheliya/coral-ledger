@@ -1,0 +1,24 @@
+name: Quest or game-data correction
+description: Improve a quest guide, fish route, crop detail, or cached requirement.
+title: '[Data]: '
+body:
+  - type: input
+    id: item
+    attributes:
+      label: Quest, item, or entry
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Correct requirement or behavior
+      description: Include the game version and explain what should change.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: A source URL or an in-game screenshot with personal details removed.
+    validations:
+      required: true

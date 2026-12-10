@@ -1,0 +1,21 @@
+name: Bug report
+description: Something did not work as expected.
+title: '[Bug]: '
+body:
+  - type: markdown
+    attributes:
+      value: Please do not upload full saves, credentials, or unredacted personal paths to this public issue.
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Game version, operating system, Python version, and Coral Ledger commit if known.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: What happened?
+      description: Steps to reproduce, expected result, actual result, and redacted error text.
+    validations:
+      required: true
