@@ -27,3 +27,5 @@ index.html
 planner.html
 story.html
 reference.html
+/demo-output/
+!/docs/screenshots/*.png

@@ -1,0 +1,46 @@
+name: Refresh demo screenshots
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/build_demo.py
+      - scripts/capture_screenshots.py
+      - .github/workflows/screenshots.yml
+permissions:
+  contents: write
+concurrency:
+  group: demo-screenshots
+  cancel-in-progress: false
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install screenshot tooling
+        run: |
+          python -m pip install playwright==1.58.0
+          python -m playwright install --with-deps chromium
+      - name: Build fictional demo
+        run: python scripts/build_demo.py
+      - name: Capture and check pages
+        run: python scripts/capture_screenshots.py
+      - name: Publish screenshots
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/screenshots/*.png
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update screenshots from the fictional demo'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coral-ledger-demo
+          path: demo-output/*.html
+          retention-days: 14
