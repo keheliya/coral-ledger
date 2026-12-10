@@ -3,17 +3,17 @@
 import argparse,json,shutil,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT))
-from update import CODE,REFERENCES,BUILDERS
+sys.path.insert(0,str(ROOT / "src"))
+from coral_ledger.pipeline import REFERENCE_DIR, BUILDERS, read_inputs, stage_inputs
 
 def build(output):
  output=output.resolve()
  if output==ROOT:raise ValueError('Choose a separate demo output directory')
  output.mkdir(parents=True,exist_ok=True)
- for name in CODE+REFERENCES:shutil.copyfile(ROOT/name,output/name)
- load=lambda n:json.loads((ROOT/n).read_text())
+ stage_inputs(output, read_inputs())
+ load=lambda n:json.loads((REFERENCE_DIR/n).read_text())
  inventory=load('DT_InventoryItems.json')[0]['Rows'];categories=[];tracks=[]
- for filename in sorted(ROOT.glob('*DonationList.json')):
+ for filename in sorted(REFERENCE_DIR.glob('*DonationList.json')):
   rows=list(load(filename.name)[0]['Rows'].values());cat=rows[0]['category'].split('::')[-1];items=[]
   for index,row in enumerate(rows):
    key=row['item']['itemID'];done=index%5<3;caught=(index%9+1) if index%5<4 and cat in ['FISH','BUG','OCEAN_CRITTER'] else 0

@@ -123,12 +123,12 @@ Contributions that make the biggest difference:
 - Better accessibility and Steam Deck usability.
 - Reproducible tests using fictional or sanitized fixtures.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for development and screenshot instructions. If Coral Ledger earns a place in your daily routine, a star helps other players find it.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development and screenshot instructions, and [the architecture guide](docs/architecture.md) for the repository layout. If Coral Ledger earns a place in your daily routine, a star helps other players find it.
 
 ## Credits
 
 Coral Ledger is an unofficial community companion for [Coral Island by Stairway Games](https://store.steampowered.com/app/1158160/Coral_Island/). It is not affiliated with or endorsed by the game’s developers or publishers.
 
-Reference data comes from [Coral Guide](https://coral.guide/) and its [extracted game-data project](https://github.com/koenigderluegner/coral-island-guide). Walkthroughs link their wiki and guide sources individually. See [reference-sources.json](reference-sources.json) for provenance. Third-party game data and trademarks remain with their respective owners.
+Reference data comes from [Coral Guide](https://coral.guide/) and its [extracted game-data project](https://github.com/koenigderluegner/coral-island-guide). Walkthroughs link their wiki and guide sources individually. See [reference-sources.json](data/reference/reference-sources.json) for provenance. Third-party game data and trademarks remain with their respective owners.
 
 [Advanced usage & scheduling](docs/usage.md) · [Contributor guide](CONTRIBUTING.md) · [Issues](https://github.com/keheliya/coral-ledger/issues)

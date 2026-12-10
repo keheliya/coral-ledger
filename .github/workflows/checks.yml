@@ -1,0 +1,31 @@
+name: Checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  offline-demo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ['3.10', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check offline demo and reference checksums
+        run: python -m unittest discover -s tests -p test_demo.py -v
+      - name: Build fictional progress for browser logic checks
+        run: python scripts/build_demo.py
+      - name: Check planner behavior
+        run: node tests/check_planner.js
+      - name: Check quest dialogs and achievement filtering
+        run: python tests/check_quest_guides.py
+      - name: Check patch whitespace
+        run: git diff --check

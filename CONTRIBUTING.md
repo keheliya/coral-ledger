@@ -4,20 +4,35 @@ Help players find their next useful action. Keep changes focused, explain the pl
 
 ## Development
 
-Start with [AGENTS.md](AGENTS.md) for architecture, save-handling rules and the build pipeline. Python’s standard library is sufficient for the updater and demo.
+Start with [the architecture guide](docs/architecture.md) for the repository layout and build contract, and [AGENTS.md](AGENTS.md) for save-handling rules. Python’s standard library is sufficient for the updater and demo.
 
 ```sh
 python3 scripts/build_demo.py
 xdg-open demo-output/index.html
 ```
 
-The demo is fictional and safe to share. For changes that read saves or alter the update pipeline, run `python3 test_update.py --save /path/to/your/save.sav`. That integration test creates temporary copies and verifies that the source save remains unchanged. It requires a supported save and is not a save-free test suite.
+The demo is fictional and safe to share. For changes that read saves or alter the update pipeline, run `python3 tests/test_update.py --save /path/to/your/save.sav`. That integration test creates temporary copies and verifies that the source save remains unchanged. It requires a supported save and is not a save-free test suite.
 
-Generated pages belong in the output directory, not in a source commit. Add new runtime dependencies to the appropriate lists in `update.py` so builds and change detection include them.
+Generated pages belong in the output directory, not in a source commit. Add new runtime dependencies to the appropriate lists in `src/coral_ledger/pipeline.py` so builds and change detection include them.
+
+## Checks
+
+Run the public checks without a game installation or private save:
+
+```sh
+python3 -m unittest discover -s tests -p test_demo.py -v
+python3 scripts/build_demo.py
+node tests/check_planner.js
+python3 tests/check_quest_guides.py
+```
+
+The last two checks require Node.js. For a custom demo directory, pass its path as the planner test's first argument and as `--pages` to the quest test. The quest test also accepts `--node /path/to/node`. CI runs these checks on Python 3.10 and 3.14.
+
+The save integration suite is separate because it requires a real supported save. It covers locking, unchanged skips, input invalidation, atomic publication, and failure recovery using temporary copies. Never commit those saves or publish their outputs.
 
 ## Quest and reference corrections
 
-Provide a source URL, the relevant game version if known, and the exact requirement or trigger that changed. Mark uncertain internal quest mappings explicitly. Update cached data and provenance together. The normal updater must never need web access.
+Provide a source URL, the relevant game version if known, and the exact requirement or trigger that changed. Mark uncertain internal quest mappings explicitly. Update cached data and provenance together in `data/reference/`. The normal updater must never need web access.
 
 ## Reproduce the README screenshots
 

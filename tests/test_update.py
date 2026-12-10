@@ -1,11 +1,13 @@
 """Integration tests use temporary copies only. No gameplay save is written."""
 from pathlib import Path
 import argparse,copy,fcntl,hashlib,json,os,struct,subprocess,sys,tempfile,zlib
-from save_reader import analyze,decode,marker,prop,property_bounds
-from update import ROOT,DEFAULT_WORLD,OUTPUTS,REFERENCES,CODE,BUILDERS,choose_save
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from coral_ledger.save_reader import analyze,decode,marker,prop,property_bounds
+from coral_ledger.updater import DEFAULT_WORLD,choose_save
+from coral_ledger.pipeline import ROOT,REFERENCE_DIR,OUTPUTS,BUILDERS,read_inputs,stage_inputs
 
 def run(*args,expected=0,env=None):
- p=subprocess.run([sys.executable,str(ROOT/'update.py'),*map(str,args)],capture_output=True,text=True,env=env)
+ p=subprocess.run([sys.executable,str(ROOT/'update.py'),*map(str,args)],capture_output=True,text=True,env=env,cwd=ROOT.parent)
  assert p.returncode==expected,(p.stdout,p.stderr)
  return p.stdout+p.stderr
 
@@ -32,7 +34,7 @@ def main():
   assert pointer==os.readlink(out/'.current')
   assert mtimes=={f:(out/f).stat().st_mtime_ns for f in OUTPUTS}
   assert all((out/f).is_symlink() for f in OUTPUTS)
-  baseline=analyze(source,save,save.stat().st_mtime,ROOT)
+  baseline=analyze(source,save,save.stat().st_mtime,REFERENCE_DIR)
   # Fixed-size edits preserve serialized property boundaries.
   b=bytearray(decode(source));date_start=b.index(marker('currentDate'))
   _,start,_,_=property_bounds(b,'day',date_start);struct.pack_into('<i',b,start,10)
@@ -70,7 +72,7 @@ def main():
   assert len(list((out/'.generations').iterdir()))==2
   # Future state model: completed quest disappears; new cached/unmapped quests render.
   stage=tmp/'future';stage.mkdir()
-  for name in CODE+REFERENCES:(stage/name).write_bytes((ROOT/name).read_bytes())
+  stage_inputs(stage, read_inputs())
   model=analyze(source,save,save.stat().st_mtime,stage)
   for q in model['story-save.json']['questMaps']:
    if 'FreeWaterGiant' in q:q['FreeWaterGiant']='EC_QuestState::Completed'
@@ -96,14 +98,20 @@ def main():
   assert len(list((out/'.generations').iterdir()))==2
   # A reference change rebuilds even when the save bytes are unchanged.
   other=tmp/'other-published'
+  checkout=tmp/'checkout with spaces';checkout.mkdir()
+  for name,content in read_inputs().items():
+   target=checkout/name;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(content)
   def isolated():
-   r=subprocess.run([sys.executable,str(stage/'update.py'),'--save',str(manual),'--output',str(other)],capture_output=True,text=True,env=env)
+   r=subprocess.run([sys.executable,str(checkout/'update.py'),'--save',str(manual),'--output',str(other)],capture_output=True,text=True,env=env)
    assert r.returncode==0,(r.stdout,r.stderr)
    return r.stdout
   assert 'UPDATED' in isolated()
   assert 'UNCHANGED' in isolated()
-  reference=stage/'quest-walkthroughs.json';reference.write_text(reference.read_text()+'\n')
-  assert 'UPDATED' in isolated()
+  for name in ['data/reference/quest-walkthroughs.json','assets/planner-core.js',
+               'src/coral_ledger/builders/build_story.py','src/coral_ledger/save_reader.py','update.py']:
+   dependency=checkout/name;dependency.write_text(dependency.read_text()+'\n')
+   assert 'UPDATED' in isolated(),name
+   assert 'UNCHANGED' in isolated(),name
  assert hashlib.sha256(save.read_bytes()).hexdigest()==original_hash
  print('PASS: offline builds, unchanged skip, newer autosave, live fields, corrupt/unsupported save retention, lock, output repair, force, input invalidation, retention, future quests/achievements/donations, escaped names, source unchanged')
 if __name__=='__main__':main()

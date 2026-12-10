@@ -74,14 +74,14 @@ The timer runs while your user systemd session is active, with an initial check 
 
 The folder includes the item and donation registries, fish routes and date windows, land crops and shop stock, achievement definitions and English text, quest walkthroughs, mail records and heart-event triggers. It also includes all 32 cached offering bundles, town attraction materials, and underwater seed recipes, rendered in `reference.html`.
 
-Later guardian, museum, ocean, town-development and expedition guides are cached now. Newly active mail quests and supported heart-event helpers get instructions derived from their cached records. A previously unseen or ambiguous internal quest ID remains visible with an explicit “unmapped” notice rather than fabricated steps or a failed update. [`reference-sources.json`](../reference-sources.json) lists provenance and cache checksums. External source links need internet only if you choose to open them; the scheduled script never follows them.
+Later guardian, museum, ocean, town-development and expedition guides are cached now. Newly active mail quests and supported heart-event helpers get instructions derived from their cached records. A previously unseen or ambiguous internal quest ID remains visible with an explicit “unmapped” notice rather than fabricated steps or a failed update. [`reference-sources.json`](../data/reference/reference-sources.json) lists provenance and cache checksums. External source links need internet only if you choose to open them; the scheduled script never follows them.
 
 This is a frozen reference catalog, not a live wiki mirror. A game update introducing new items, requirements or save serialization needs a deliberate cache/parser update. The parser currently validates save format **252**. Unknown formats fail safely. Some internal quest-to-guide mappings remain provisional and are labeled. Saved completion flags and historical counts are used; current inventory and Steam account achievement unlocks are not inferred.
 
 ## Verification
 
 ```sh
-python3 test_update.py
+python3 tests/test_update.py
 ```
 
 Tests build temporary snapshots with network sockets disabled, verify unchanged-save skipping, newer autosave selection, changed date/weather/rank/catches/shipping, failed-save preservation, locking, output repair, force rebuild, generation retention, future quest transitions, donation/achievement totals and HTML escaping. The source save's hash is checked before and after.

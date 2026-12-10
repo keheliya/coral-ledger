@@ -7,10 +7,12 @@ Coral Ledger is an offline Coral Island save analyzer and static dashboard. Use 
 - Use `python3 update.py` as the supported entry point. It works from any working directory and needs only the Python standard library.
 - For previews, run `python3 update.py --output /tmp/coral-ledger-preview`. Use `--save` for a specific fixture or `--save-dir` for another world.
 - Edit builders and reference inputs, then regenerate. Do not edit generated HTML or JSON directly: public outputs are symlinks through `.current` into `.generations`.
-- `update.py` defines `CODE`, `REFERENCES`, `BUILDERS` and `OUTPUTS`. Update these lists when introducing a build dependency, builder or generated artifact so fingerprinting and staged builds remain complete.
-- Keep the updater offline. Cache new reference data during development, record its provenance in `reference-sources.json`, and link sources in the rendered guides. Scheduled runs must never fetch wiki pages or call web APIs.
+- `src/coral_ledger/pipeline.py` defines `CODE`, `REFERENCES`, `BUILDERS` and `OUTPUTS`. Update these lists when introducing a build dependency, builder or generated artifact so fingerprinting and staged builds remain complete.
+- Keep the updater offline. Cache new reference data during development, record its provenance in `data/reference/reference-sources.json`, and link sources in the rendered guides. Scheduled runs must never fetch wiki pages or call web APIs.
 
 ## Architecture
+
+Read [docs/architecture.md](docs/architecture.md) for the source/staging contract. Application code lives in `src/coral_ledger/`, page scripts in its `builders/` directory, browser code in `assets/`, and cached catalogs in `data/reference/`. Builders run only inside an isolated workspace; do not import or execute them from the source directory. The root `update.py` is a thin compatibility entry point.
 
 - `save_reader.py` decodes compressed GVAS frames and extracts progress. `read_properties.py` reads Unreal tagged properties. The supported save format is currently 252.
 - `enrich.py` combines extracted collections, shipping and offerings with the cached catalogs.
@@ -35,8 +37,9 @@ Keep the information-heavy layout: compact padding, readable tables, useful coun
 
 ## Validation
 
-- For parser, updater, pipeline or progress-rendering changes, run `python3 test_update.py`. This uses temporary outputs, disables network sockets, and checks the real source save is unchanged.
-- The existing `check_planner.js` and `check_quest_guides.py` exercise browser logic using Node mocks. They contain assumptions about the original fixture; update or parameterize those assumptions when expanding their coverage.
+- For parser, updater, pipeline or progress-rendering changes, run `python3 tests/test_update.py`. This uses temporary outputs, disables network sockets, and checks the real source save is unchanged.
+- Run `python3 -m unittest discover -s tests -p test_demo.py -v` for save-free offline and provenance checks.
+- Build the fictional demo with `python3 scripts/build_demo.py`, then run `node tests/check_planner.js` and `python3 tests/check_quest_guides.py`. These browser-logic checks require Node.js and accept a custom demo output path. Public CI must use fictional data only.
 - For a naming or documentation change, rebuild and inspect the affected output. Do not add implementation-mirroring tests for trivial edits.
 - Use Playwright for visual checks when Chromium can launch. This agent environment has previously blocked browser launch; report that limitation rather than claiming a visual pass.
 - After regeneration, run the updater once more and confirm `UNCHANGED` when no further inputs changed.

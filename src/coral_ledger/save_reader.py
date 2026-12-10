@@ -1,7 +1,7 @@
 """Read supported Coral Island GVAS saves without modifying the source."""
 from pathlib import Path
 import datetime, hashlib, json, math, re, struct, zlib
-from read_properties import Reader
+from .read_properties import Reader
 
 NONE=struct.pack('<i',5)+b'None\0'
 def marker(name):
