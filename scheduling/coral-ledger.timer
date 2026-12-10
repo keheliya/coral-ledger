@@ -1,0 +1,11 @@
+[Unit]
+Description=Update Coral Ledger every five minutes
+
+[Timer]
+OnStartupSec=1min
+OnUnitInactiveSec=5min
+AccuracySec=30s
+Unit=coral-ledger.service
+
+[Install]
+WantedBy=timers.target

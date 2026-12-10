@@ -1,0 +1,8 @@
+[Unit]
+Description=Refresh Coral Ledger from the latest game save
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/coral-ledger/update.py
+WorkingDirectory=%h/coral-ledger
+UMask=0077

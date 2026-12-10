@@ -1,0 +1,201 @@
+[
+  {
+    "file": "DT_InventoryItems.json",
+    "cachedAt": "2026-12-10",
+    "sha256": "4cb3e89b3c3d466443840f62160935c6ed5be099f894e4572fdb8c4e8645cf5d",
+    "sources": [
+      "https://github.com/koenigderluegner/coral-island-guide/tree/main/pak-assets/live/ProjectCoral/Content/ProjectCoral"
+    ]
+  },
+  {
+    "file": "DA_InventoryItemsEngineData.json",
+    "cachedAt": "2026-12-10",
+    "sha256": "039fb245019ca9330e28cf0a176afe19ee50388c1928fa3d469fb05f42a5e6ba",
+    "sources": [
+      "https://github.com/koenigderluegner/coral-island-guide/tree/main/pak-assets/live/ProjectCoral/Content/ProjectCoral"
+    ]
+  },
+  {
+    "file": "DT_TagBasedItemGeneric.json",
+    "cachedAt": "2026-12-10",
+    "sha256": "00c747757a343720490a0ece0d54af5b37486388e1a6b15dec0ac973c8f054b1",
+    "sources": [
+      "https://github.com/koenigderluegner/coral-island-guide/tree/main/pak-assets/live/ProjectCoral/Content/ProjectCoral"
+    ]
+  },
+  {
+    "file": "DT_ItemTag.json",
+    "cachedAt": "2026-12-10",
+    "sha256": "72fb1a99157d6b58c4d369ff7aa4ba8e27956ea0b009069ee59a565dcc82f984",
+    "sources": [
+      "https://github.com/koenigderluegner/coral-island-guide/tree/main/pak-assets/live/ProjectCoral/Content/ProjectCoral"
+    ]
+  },
+  {
+    "file": "DT_ArtifactDonationList.json",
+    "cachedAt": "2026-12-10",
+    "sha256": "83121957b88bd3404a9585b617c5fc7beb98c14ef3056f9758da5d9165842b41",
+    "sources": [
+      "https://github.com/koenigderluegner/coral-island-guide/tree/main/pak-assets/live/ProjectCoral/Content/ProjectCoral"
+    ]
+  },
+  {
+    "file": "DT_BugsDonationList.json",
+    "cachedAt": "2026-12-10",
+    "sha256": "53198a8c64ae507978dbc19c3a0455508e0a9e777991bf149c6be74ff9bbdf47",
+    "sources": [
+      "https://github.com/koenigderluegner/coral-island-guide/tree/main/pak-assets/live/ProjectCoral/Content/ProjectCoral"
+    ]
+  },
+  {
+    "file": "DT_FishDonationList.json",
+    "cachedAt": "2026-12-10",
+    "sha256": "30de3626f5fb5601341ccc3ff8146ccafd580fa03d1f269219965815e285abd6",
+    "sources": [
+      "https://github.com/koenigderluegner/coral-island-guide/tree/main/pak-assets/live/ProjectCoral/Content/ProjectCoral"
+    ]
+  },
+  {
+    "file": "DT_FossilDonationList.json",
+    "cachedAt": "2026-12-10",
+    "sha256": "293affc99dbfd19f2802c62f12cc0a6d28465fc159fe5b7f41b4bc78410f157b",
+    "sources": [
+      "https://github.com/koenigderluegner/coral-island-guide/tree/main/pak-assets/live/ProjectCoral/Content/ProjectCoral"
+    ]
+  },
+  {
+    "file": "DT_GemsDonationList.json",
+    "cachedAt": "2026-12-10",
+    "sha256": "eb96e641790f9ef6347ecd2d20c4bbce74ecc988fa2b4351a9760dda51bfde18",
+    "sources": [
+      "https://github.com/koenigderluegner/coral-island-guide/tree/main/pak-assets/live/ProjectCoral/Content/ProjectCoral"
+    ]
+  },
+  {
+    "file": "DT_OceanCritterDonationList.json",
+    "cachedAt": "2026-12-10",
+    "sha256": "f96387c8b46ae7e88c48e4c62d738d0694d8f27a1a3c8e94e4dcbeede949dcc5",
+    "sources": [
+      "https://github.com/koenigderluegner/coral-island-guide/tree/main/pak-assets/live/ProjectCoral/Content/ProjectCoral"
+    ]
+  },
+  {
+    "file": "fish.json",
+    "cachedAt": "2026-12-10",
+    "sha256": "c5486cc46e39d0428143fe651defe1e4c1d7c6c46d098341e509c18247fc8620",
+    "sources": [
+      "https://github.com/koenigderluegner/coral-island-guide/blob/main/packages/guide/src/assets/live/database/fish.json"
+    ]
+  },
+  {
+    "file": "crops.json",
+    "cachedAt": "2026-12-10",
+    "sha256": "704f3d1a7fd4b9061ad4107de3242b995ad9ae94bf7b75cf091a15291a76d269",
+    "sources": [
+      "https://github.com/koenigderluegner/coral-island-guide/blob/main/packages/guide/src/assets/live/database/crops.json"
+    ]
+  },
+  {
+    "file": "general-store-shop-items.json",
+    "cachedAt": "2026-12-10",
+    "sha256": "db3a2c61837f1dbff532c9c205c5e62c78efeef2fa64d03cb7f270df0e992a08",
+    "sources": [
+      "https://github.com/koenigderluegner/coral-island-guide/blob/main/packages/guide/src/assets/live/database/general-store-shop-items.json"
+    ]
+  },
+  {
+    "file": "game-en.json",
+    "cachedAt": "2026-12-10",
+    "sha256": "3ce567d652e3939b4e28317f0d38e69662921f28bb921c27bece7f0aa3612559",
+    "sources": [
+      "https://github.com/koenigderluegner/coral-island-guide/blob/main/packages/guide/src/assets/live/database/i18n/en.json"
+    ]
+  },
+  {
+    "file": "achievements.json",
+    "cachedAt": "2026-12-10",
+    "sha256": "11a83721f1f567a0b136c4994c1f1e47abf585287f362bae6893f352e5504ff3",
+    "sources": [
+      "https://github.com/koenigderluegner/coral-island-guide/blob/main/packages/guide/src/assets/live/database/achievements.json"
+    ]
+  },
+  {
+    "file": "quest-walkthroughs.json",
+    "cachedAt": "2026-12-10",
+    "sha256": "9ad85d92dbc2763ef541db7d423ce20537a666bc21555fe4e49c388533e7e0fc",
+    "sources": [
+      "https://coralisland.fandom.com/wiki/Cave_of_Memories",
+      "https://coralisland.fandom.com/wiki/Noah",
+      "https://coralisland.fandom.com/wiki/Quest",
+      "https://coralisland.wiki/wiki/Arapaima",
+      "https://coralisland.wiki/wiki/Black_trumpet",
+      "https://coralisland.wiki/wiki/Dino_Prints",
+      "https://coralisland.wiki/wiki/Guardian_Mural",
+      "https://coralisland.wiki/wiki/King_Tan",
+      "https://coralisland.wiki/wiki/One_of_us",
+      "https://coralisland.wiki/wiki/Ranching",
+      "https://coralisland.wiki/wiki/Song_of_the_Sea",
+      "https://coralisland.wiki/wiki/Starlet_Town_Attraction",
+      "https://coralisland.wiki/wiki/Sunflower",
+      "https://coralisland.wiki/wiki/Sunflower_crown",
+      "https://coralisland.wiki/wiki/To_the_Surface",
+      "https://coralisland.wiki/wiki/Town_Rank",
+      "https://gameshorizon.com/guides/coral-island-yuri-heart-events/",
+      "https://github.com/koenigderluegner/coral-island-guide/blob/main/packages/guide/src/assets/live/database/fish.json",
+      "https://github.com/koenigderluegner/coral-island-guide/blob/main/packages/guide/src/assets/live/database/heart-events.json",
+      "https://github.com/koenigderluegner/coral-island-guide/blob/main/packages/guide/src/assets/live/database/mail-data.json",
+      "https://howtovideogame.com/coral-island-how-to-become-a-mermaid/",
+      "https://kosgames.com/coral-island-how-to-unlock-the-orchestra-sites-v1-1-55128/",
+      "https://sirusgaming.com/coral-island-petrified-giant-ii-quest-walkthrough/",
+      "https://steamcommunity.com/app/1158160/discussions/0/586182635679719371/",
+      "https://www.arrpeegeez.com/2022/10/coral-island-walkthrough-quests-local.html",
+      "https://www.coralisland.wiki/wiki/Goddess_Temple",
+      "https://www.coralisland.wiki/wiki/Lady_Lavanna",
+      "https://www.coralisland.wiki/wiki/Mail",
+      "https://www.coralisland.wiki/wiki/Master_Slime",
+      "https://www.coralisland.wiki/wiki/New_goal%3A_Town_Rank_S%21",
+      "https://www.coralisland.wiki/wiki/Pandazen",
+      "https://www.gamepur.com/guides/how-to-complete-all-lake-temple-offerings-in-coral-island"
+    ]
+  },
+  {
+    "file": "mail-data.json",
+    "cachedAt": "2026-12-10",
+    "sha256": "9d09c42112508f8be8d0b8197ee585f8933fabd7ca9bc592910d0fcaaa7fe523",
+    "sources": [
+      "https://github.com/koenigderluegner/coral-island-guide/blob/main/packages/guide/src/assets/live/database/mail-data.json"
+    ]
+  },
+  {
+    "file": "heart-events.json",
+    "cachedAt": "2026-12-10",
+    "sha256": "dcaa3b54d57356a624ba0750552e48ecb589d20f0f004fa5927097841862ccf4",
+    "sources": [
+      "https://github.com/koenigderluegner/coral-island-guide/blob/main/packages/guide/src/assets/live/database/heart-events.json"
+    ]
+  },
+  {
+    "file": "offerings.json",
+    "cachedAt": "2026-12-10",
+    "sha256": "9f6041fab87e296e8926deb589141e8242c04b1b228f101ee683af69c2f45308",
+    "sources": [
+      "https://github.com/koenigderluegner/coral-island-guide/blob/main/packages/guide/src/assets/live/database/offerings.json"
+    ]
+  },
+  {
+    "file": "attractions.json",
+    "cachedAt": "2026-12-10",
+    "sha256": "c54e21cdb4d5cc29c49c1173c4f4702246cffee7b0ac72b1bb341bfe5c2bd523",
+    "sources": [
+      "https://github.com/koenigderluegner/coral-island-guide/blob/main/packages/guide/src/assets/live/database/attractions.json"
+    ]
+  },
+  {
+    "file": "underwater-seeds-item-mixing-data.json",
+    "cachedAt": "2026-12-10",
+    "sha256": "e5e2540260106e53a538299ea09a9d9619d84e04c6477595ba785f07ace71ab4",
+    "sources": [
+      "https://github.com/koenigderluegner/coral-island-guide/blob/main/packages/guide/src/assets/live/database/underwater-seeds-item-mixing-data.json"
+    ]
+  }
+]

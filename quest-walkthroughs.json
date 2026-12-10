@@ -1,0 +1,606 @@
+{
+  "FreeWaterGiant": {
+    "title": "Free the Water Giant · Petrified Giant II",
+    "kind": "Main quest",
+    "need": "Pickaxe, weapon, food for stamina and healing",
+    "steps": [
+      "Enter the Cavern and choose the Water Mine. The Earth Giant must already be freed to open this route.",
+      "Break rocks to reveal ladders and descend to floor 40. Use unlocked elevator checkpoints to spread the descent over several days.",
+      "At floor 40, approach the large seal at the back of the room and interact when prompted. Watch the giant-release scene.",
+      "Return to the Cavern entrance for the Chieftain and Gong scene. Check that Petrified Giant II completes and the Wind Mine opens."
+    ],
+    "sources": [
+      {
+        "title": "Petrified Giant II walkthrough",
+        "url": "https://sirusgaming.com/coral-island-petrified-giant-ii-quest-walkthrough/"
+      }
+    ],
+    "note": ""
+  },
+  "mq000_GoddessOfFlowers": {
+    "title": "Goddess of Flowers",
+    "kind": "Main quest",
+    "need": "Lake Temple offering items, including required quality and quantities",
+    "steps": [
+      "Open the collection dashboard’s offering details and choose an unfinished bundle. Check the in-game altar for any remaining generic slots.",
+      "Gather the missing items by farming, fishing, catching, mining, diving or crafting. Keep the required quality and quantity in your backpack.",
+      "Visit the Lake Temple in the northeast lake. Open the matching altar and deposit each required item into its slot.",
+      "Finish the whole bundle and collect its reward. Repeat with unfinished Crop, Catch, Advanced and Rare altar bundles.",
+      "Work toward 20 completed offering bundles, the published Healing the World milestone. Revisit the temple for its restoration scenes."
+    ],
+    "sources": [
+      {
+        "title": "Lake Temple milestones and bundles",
+        "url": "https://www.coralisland.wiki/wiki/Goddess_Temple"
+      },
+      {
+        "title": "Goddess restoration walkthrough",
+        "url": "https://www.gamepur.com/guides/how-to-complete-all-lake-temple-offerings-in-coral-island"
+      }
+    ],
+    "note": "These are descriptive internal labels. The 20- and 24-bundle milestones are published, but the exact completion threshold for each internal ID has not been verified. Follow the target shown in your journal."
+  },
+  "mq000_GoddesRegainsFullPower": {
+    "title": "Goddess regains full power",
+    "kind": "Main quest",
+    "need": "Lake Temple offering items, including required quality and quantities",
+    "steps": [
+      "Open the collection dashboard’s offering details and choose an unfinished bundle. Check the in-game altar for any remaining generic slots.",
+      "Gather the missing items by farming, fishing, catching, mining, diving or crafting. Keep the required quality and quantity in your backpack.",
+      "Visit the Lake Temple in the northeast lake. Open the matching altar and deposit each required item into its slot.",
+      "Finish the whole bundle and collect its reward. Repeat with unfinished Crop, Catch, Advanced and Rare altar bundles.",
+      "Complete all 24 bundles across the four original altars, then revisit the temple for full restoration."
+    ],
+    "sources": [
+      {
+        "title": "Lake Temple milestones and bundles",
+        "url": "https://www.coralisland.wiki/wiki/Goddess_Temple"
+      },
+      {
+        "title": "Goddess restoration walkthrough",
+        "url": "https://www.gamepur.com/guides/how-to-complete-all-lake-temple-offerings-in-coral-island"
+      }
+    ],
+    "note": "These are descriptive internal labels. The 20- and 24-bundle milestones are published, but the exact completion threshold for each internal ID has not been verified. Follow the target shown in your journal."
+  },
+  "mq_OneOfUs": {
+    "title": "One of Us",
+    "kind": "Main quest",
+    "need": "5 osmium kelp essence + 5 osmium-quality crops",
+    "steps": [
+      "Read Cho Oyu’s invitation and visit her in the Oracle Chamber in the Merfolk Kingdom.",
+      "Prepare five osmium kelp essence and five crops with osmium quality. Check that both stacks meet the requested quantity.",
+      "Carry both stacks to Cho Oyu and use the quest delivery interaction.",
+      "Follow the Oracle’s ritual dialogue and select your merfolk appearance when offered. Check the journal after the transformation."
+    ],
+    "sources": [
+      {
+        "title": "One of Us requirements",
+        "url": "https://coralisland.wiki/wiki/One_of_us"
+      },
+      {
+        "title": "Transformation walkthrough",
+        "url": "https://howtovideogame.com/coral-island-how-to-become-a-mermaid/"
+      }
+    ],
+    "note": "Your save already marks the oracle ritual completed while this record remains active. If you already have a tail, check the journal before gathering another delivery."
+  },
+  "mq_MerfolkResupply": {
+    "title": "Resupply Merfolk Kingdom",
+    "kind": "Main quest",
+    "need": "Ocean crop seeds and access to the underwater farm",
+    "steps": [
+      "Read the royal invitation and visit the Merfolk Palace to start the farming introduction.",
+      "Use the introduced seed-making system to produce ocean crop seeds. Plant them on the underwater farm and tend them with the Lumina Wand.",
+      "Harvest an ocean crop and follow the journal’s pickup objective to meet the person collecting it.",
+      "Return to the Merfolk Kingdom and hear the taste-test results to finish the first quest.",
+      "If your journal instead says Resupply Merfolk Kingdom II, visit the Merfolk General Store, then ship 10 distinct ocean crops and 1,000 ocean crops in total."
+    ],
+    "sources": [
+      {
+        "title": "Resupply quest stages",
+        "url": "https://coralisland.fandom.com/wiki/Quest"
+      }
+    ],
+    "note": "The active internal record does not establish your current stage. Your snapshot shows town rank C, while published guides list rank A for the invitation. Start at the first unfinished objective in your journal."
+  },
+  "mq_SolarEnergyV3": {
+    "title": "Solar energy record · ocean offering guidance",
+    "kind": "Internal main record",
+    "need": "Check the active ocean objective and its donation panel",
+    "steps": [
+      "Visit the underwater farm and check your journal for the quest started by its cutscene. This save record includes an underwater-farm visit and a special-offering completion condition.",
+      "If the visible quest is Song of the Sea, finish the first Resupply Merfolk Kingdom quest, then return to the kingdom on the following day to meet Cho Oyu.",
+      "Follow her to the 10 m orchestra site. Inspect it and collect the exact items and quantities displayed on its donation panel.",
+      "Donate the requested items, solve the music puzzle by repeating the demonstrated notes, and play the restored site’s song.",
+      "For Song of the Sea, continue in order through the 20 m, 40 m and 50 m sites, completing each donation, puzzle and performance. If your journal names a different quest, use its displayed offering target instead."
+    ],
+    "sources": [
+      {
+        "title": "Orchestra unlocking walkthrough",
+        "url": "https://kosgames.com/coral-island-how-to-unlock-the-orchestra-sites-v1-1-55128/"
+      },
+      {
+        "title": "Song of the Sea objectives",
+        "url": "https://coralisland.wiki/wiki/Song_of_the_Sea"
+      }
+    ],
+    "note": "Mapping unconfirmed: SolarEnergyV3 is an internal identifier, and the save also has a separate DivingRankS record. The Song of the Sea route below is conditional guidance, not a verified name match. Published donation quantities also vary by game version, so use your in-game panel."
+  },
+  "sq000_GeneralStore_AnimalProducts": {
+    "title": "Animal Produce · Sam’s General Store",
+    "kind": "Side quest",
+    "need": "Coop produce and barn produce in the quantity/quality shown in your journal",
+    "steps": [
+      "Open Sam’s Animal Produce objective. Note the separate coop-product and barn-product targets, including any quality requirement.",
+      "Collect suitable coop produce such as eggs and barn produce such as milk. Keep these as raw produce unless the journal explicitly accepts processed goods.",
+      "Place the requested produce in your shipping bin and sleep to process the shipment. Continue until both journal counters are satisfied.",
+      "Visit Sam’s General Store and follow any completion scene or journal turn-in prompt."
+    ],
+    "sources": [
+      {
+        "title": "Animal Produce follows Local Produce",
+        "url": "https://www.arrpeegeez.com/2022/10/coral-island-walkthrough-quests-local.html"
+      },
+      {
+        "title": "Ranching and gathering produce",
+        "url": "https://coralisland.wiki/wiki/Ranching"
+      }
+    ],
+    "note": "The save confirms separate ship_coop_product and ship_barn_product conditions. Exact target amounts and cutscene timing are unverified, so the guide uses your journal’s targets."
+  },
+  "sq017": {
+    "title": "Erika’s Request",
+    "kind": "Mail quest",
+    "need": "1 regular chicken Egg",
+    "steps": [
+      "Read Erika’s “Help!” letter if it is still unread.",
+      "Collect one regular Egg from a chicken. Keep it uncooked and in your backpack.",
+      "Find Erika using the map, hold the Egg and interact with her to hand it over. Use the quest delivery prompt if offered.",
+      "Check that Erika’s Request disappears from the active journal."
+    ],
+    "sources": [
+      {
+        "title": "Quest ID and request letter",
+        "url": "https://github.com/koenigderluegner/coral-island-guide/blob/main/packages/guide/src/assets/live/database/mail-data.json"
+      },
+      {
+        "title": "Erika’s Request objective",
+        "url": "https://coralisland.fandom.com/wiki/Quest"
+      }
+    ],
+    "note": ""
+  },
+  "sq020": {
+    "title": "Night Fish · Jim’s arapaima",
+    "kind": "Mail quest",
+    "need": "1 Arapaima + fishing rod",
+    "steps": [
+      "Read Jim’s “Looking for arapaima” letter.",
+      "Choose a fishing route: Forest River in Fall/Winter during rain, storm, snow or blizzard; Deep Forest in Spring/Winter in any weather; or Savannah in any season and weather if unlocked.",
+      "Fish until you catch an Arapaima. The current reference data allows all-day fishing on these routes despite the letter’s sunset wording.",
+      "Keep one fish in your backpack, find Jim on the map and hand it to him through the quest delivery interaction. Check the journal for completion."
+    ],
+    "sources": [
+      {
+        "title": "Quest ID and request letter",
+        "url": "https://github.com/koenigderluegner/coral-island-guide/blob/main/packages/guide/src/assets/live/database/mail-data.json"
+      },
+      {
+        "title": "Arapaima conditions",
+        "url": "https://coralisland.wiki/wiki/Arapaima"
+      },
+      {
+        "title": "Route-specific game data",
+        "url": "https://github.com/koenigderluegner/coral-island-guide/blob/main/packages/guide/src/assets/live/database/fish.json"
+      }
+    ],
+    "note": "At the saved Summer 9 date, Savannah is the seasonal route if you have unlocked it. Otherwise plan for Fall weather at the Forest River."
+  },
+  "sq021": {
+    "title": "Sunflower Crown · Valentina",
+    "kind": "Mail quest",
+    "need": "1 Sunflower",
+    "steps": [
+      "Read Valentina’s “Looking for sunflower” letter.",
+      "Retrieve a Sunflower from storage or grow one in Summer. Keep the flower for delivery.",
+      "Find Valentina using the map and give her the Sunflower through the quest delivery interaction.",
+      "Check the journal for completion. The letter mentions the 26th; this older request remains active in your Year 3 save, so check the current journal rather than assuming it expired."
+    ],
+    "sources": [
+      {
+        "title": "Quest ID and request letter",
+        "url": "https://github.com/koenigderluegner/coral-island-guide/blob/main/packages/guide/src/assets/live/database/mail-data.json"
+      },
+      {
+        "title": "Sunflower Crown objective",
+        "url": "https://coralisland.wiki/wiki/Sunflower_crown"
+      },
+      {
+        "title": "Sunflower growing season",
+        "url": "https://coralisland.wiki/wiki/Sunflower"
+      }
+    ],
+    "note": ""
+  },
+  "sq032": {
+    "title": "Ben’s Special Mushroom",
+    "kind": "Mail quest",
+    "need": "1 Black trumpet mushroom",
+    "steps": [
+      "Read Ben’s “Looking for mushroom” letter.",
+      "Retrieve a Black trumpet from storage, or forage for one in Fall. The letter recommends looking around the lake.",
+      "Keep it uncooked. Locate Ben on the map and hand him the mushroom.",
+      "If Ben is away during the second half of Fall, store the mushroom and deliver it when he returns. Confirm completion in the journal."
+    ],
+    "sources": [
+      {
+        "title": "Quest ID and request letter",
+        "url": "https://github.com/koenigderluegner/coral-island-guide/blob/main/packages/guide/src/assets/live/database/mail-data.json"
+      },
+      {
+        "title": "Black trumpet season",
+        "url": "https://coralisland.wiki/wiki/Black_trumpet"
+      },
+      {
+        "title": "Ben’s quest and absence",
+        "url": "https://coralisland.fandom.com/wiki/Quest"
+      }
+    ],
+    "note": ""
+  },
+  "noah_3_helper": {
+    "title": "Fishensips Flower · Noah’s 3-heart event",
+    "kind": "Heart-event helper",
+    "need": "2 flowers · Fishensips · 10:00–13:00",
+    "steps": [
+      "Reach three hearts with Noah and finish his earlier heart event.",
+      "Read his letter requesting two fresh flowers for Fishensips.",
+      "Put two flowers in your backpack and enter Fishensips between 10:00 and 13:00 on a later day than the previous event.",
+      "Watch the flower-delivery scene. The game data explicitly marks noah_3_helper completed at the end and removes two flowers."
+    ],
+    "sources": [
+      {
+        "title": "Noah’s flower event",
+        "url": "https://coralisland.fandom.com/wiki/Noah"
+      },
+      {
+        "title": "Event trigger and completion effect",
+        "url": "https://github.com/koenigderluegner/coral-island-guide/blob/main/packages/guide/src/assets/live/database/heart-events.json"
+      }
+    ],
+    "note": "This is an internal heart-event helper, so it may not appear as a separate journal quest."
+  },
+  "yuri_4_helper": {
+    "title": "Yuri’s 4-heart event · missing pen",
+    "kind": "Heart-event helper",
+    "need": "4 hearts with Yuri · Clinic · Monday–Saturday, 10:00–17:00",
+    "steps": [
+      "Reach four hearts with Yuri and watch her earlier farm health-record event.",
+      "Read Yuri’s letter about the pen she left at your farm.",
+      "Enter the Clinic Monday through Saturday between 10:00 and 17:00, on a later day than the previous event.",
+      "Watch the scene involving Yuri and Luke’s pen. Continue through the scene and check your relationship event history."
+    ],
+    "sources": [
+      {
+        "title": "Yuri heart-event walkthrough",
+        "url": "https://gameshorizon.com/guides/coral-island-yuri-heart-events/"
+      },
+      {
+        "title": "Event requirements in game data",
+        "url": "https://github.com/koenigderluegner/coral-island-guide/blob/main/packages/guide/src/assets/live/database/heart-events.json"
+      },
+      {
+        "title": "Yuri’s letter",
+        "url": "https://www.coralisland.wiki/wiki/Mail"
+      }
+    ],
+    "note": "This helper tracks a heart event. Some wiki prose mentions a pen in your bag, but the reference event data has no inventory-item requirement. Try the Clinic trigger after reading the letter."
+  },
+  "mq_DivingRankS": {
+    "title": "Song of the Sea",
+    "kind": "Main quest reference",
+    "need": "Orchestra donation items at 10 m, 20 m, 40 m and 50 m",
+    "steps": [
+      "Finish Resupply Merfolk Kingdom and return to the kingdom the following day.",
+      "Meet Cho Oyu and inspect the first orchestra site at 10 m.",
+      "Gather and donate its requested items, repeat the music puzzle’s demonstrated notes, then play its song.",
+      "Repeat donation, puzzle and performance at 20 m, 40 m and 50 m in order."
+    ],
+    "note": "Matched by descriptive internal ID. Begin at the current journal objective; cached requirements can differ after game updates.",
+    "sources": [
+      {
+        "title": "Song of the Sea reference",
+        "url": "https://coralisland.wiki/wiki/Song_of_the_Sea"
+      }
+    ]
+  },
+  "mq_MerfolkHumanForm": {
+    "title": "Starlet expedition",
+    "kind": "Main quest reference",
+    "need": "75 osmium-quality crops and 30 osmium kelp essence",
+    "steps": [
+      "Visit Naga Palace when invited to discuss the expedition.",
+      "Gather 75 osmium-quality crops and 30 osmium kelp essence.",
+      "Carry the requested stacks to the Oracle Chamber and deliver them to Cho Oyu.",
+      "Follow the journal into To the Surface once the potion preparations finish."
+    ],
+    "note": "Matched by descriptive internal ID. Begin at the current journal objective; cached requirements can differ after game updates.",
+    "sources": [
+      {
+        "title": "Starlet expedition reference",
+        "url": "https://steamcommunity.com/app/1158160/discussions/0/586182635679719371/"
+      }
+    ]
+  },
+  "mq_ToTheSurface": {
+    "title": "To the Surface",
+    "kind": "Main quest reference",
+    "need": "Clear weather, nonfestival day, expedition date",
+    "steps": [
+      "Finish Starlet expedition and check the meeting instruction.",
+      "Choose Spring 8–14, Summer 22–28, Fall 22–28 or Winter 22–28.",
+      "Wait for a clear day without a festival.",
+      "Go to the 10 m anchor meeting spot and watch the expedition event."
+    ],
+    "note": "Matched by descriptive internal ID. Begin at the current journal objective; cached requirements can differ after game updates.",
+    "sources": [
+      {
+        "title": "To the Surface reference",
+        "url": "https://coralisland.wiki/wiki/To_the_Surface"
+      }
+    ]
+  },
+  "mq000_MuseumRankS_StartGoalEnd": {
+    "title": "Dino Prints",
+    "kind": "Main quest reference",
+    "need": "All fossil donations and materials for 10 holograms",
+    "steps": [
+      "Complete the fossil collection and activate the town-rank-S goal.",
+      "Enter the museum to trigger the hologram project introduction.",
+      "Inspect a hologram’s requirements and collect the specified dinosaur prints and other materials.",
+      "Complete all ten holograms. Refer to the cached offerings reference below for available material lists."
+    ],
+    "note": "Matched by descriptive internal ID. Begin at the current journal objective; cached requirements can differ after game updates.",
+    "sources": [
+      {
+        "title": "Dino Prints reference",
+        "url": "https://coralisland.wiki/wiki/Dino_Prints"
+      }
+    ]
+  },
+  "mq000_Savannah_StartGoalEnd": {
+    "title": "The Final Giant",
+    "kind": "Main quest reference",
+    "need": "Savannah access, mining gear and healing food",
+    "steps": [
+      "Follow the journal to the Savannah and enter the Cave of Memories.",
+      "Descend to the checkpoints at floors 25, 50, 75, 100 and 125.",
+      "Interact with each memory structure and collect all five fragments.",
+      "Return to the cave lobby to resolve the giant’s story."
+    ],
+    "note": "Matched by descriptive internal ID. Begin at the current journal objective; cached requirements can differ after game updates.",
+    "sources": [
+      {
+        "title": "The Final Giant reference",
+        "url": "https://coralisland.fandom.com/wiki/Cave_of_Memories"
+      }
+    ]
+  },
+  "mq013_RoadToRankA": {
+    "title": "Road to Rank A",
+    "kind": "Main quest reference",
+    "need": "Museum, heritage and ocean progress",
+    "steps": [
+      "Check the town-rank breakdown at the Community Center.",
+      "Donate missing museum items using the completion dashboard.",
+      "Finish Lake Temple offerings and heal remaining ocean coral sites.",
+      "Return to the Community Center when rank A is reached and follow the journal’s completion prompt."
+    ],
+    "note": "Matched by descriptive internal ID. Begin at the current journal objective; cached requirements can differ after game updates.",
+    "sources": [
+      {
+        "title": "Road to Rank A reference",
+        "url": "https://coralisland.wiki/wiki/Town_Rank"
+      }
+    ]
+  },
+  "mq000_TownRankS_Handler": {
+    "title": "New goal: Town Rank S!",
+    "kind": "Main quest reference",
+    "need": "Rank-S development goals",
+    "steps": [
+      "Enter the Community Center after the gathering dream to receive the goal.",
+      "Use the town-rank breakdown to identify unfinished development areas.",
+      "Complete the required museum, heritage, ocean and attraction progression.",
+      "Once rank S is reached, visit the Community Center."
+    ],
+    "note": "Matched by descriptive internal ID. Begin at the current journal objective; cached requirements can differ after game updates.",
+    "sources": [
+      {
+        "title": "New goal: Town Rank S! reference",
+        "url": "https://www.coralisland.wiki/wiki/New_goal%3A_Town_Rank_S%21"
+      }
+    ]
+  },
+  "mq000_Attraction_RecreationCenter": {
+    "title": "Town attraction development",
+    "kind": "Main quest reference",
+    "need": "Construction funds and project materials",
+    "steps": [
+      "Activate the town-rank-S goal.",
+      "Inspect the recreation-center/attraction project and its contribution requirements.",
+      "Supply the requested materials and funds, then allow the construction time shown by the project.",
+      "Follow the town attraction objective through ten completed attractions. Cached project materials are listed below."
+    ],
+    "note": "Matched by descriptive internal ID. Begin at the current journal objective; cached requirements can differ after game updates.",
+    "sources": [
+      {
+        "title": "Town attraction development reference",
+        "url": "https://coralisland.wiki/wiki/Starlet_Town_Attraction"
+      }
+    ]
+  },
+  "mq000_HeritageRankS_StartGoalEnd": {
+    "title": "Guardian Mural",
+    "kind": "Main quest reference",
+    "need": "Four guardian mural pieces",
+    "steps": [
+      "Activate the town-rank-S goal and visit the Lake Temple the following day.",
+      "Meet the four guardians using the mural’s location clues.",
+      "Gather each guardian’s complete requested offering and exchange it for a mural piece.",
+      "Complete all four Guardian Mural offerings at the temple."
+    ],
+    "note": "Matched by descriptive internal ID. Begin at the current journal objective; cached requirements can differ after game updates.",
+    "sources": [
+      {
+        "title": "Guardian Mural reference",
+        "url": "https://coralisland.wiki/wiki/Guardian_Mural"
+      }
+    ]
+  },
+  "mq000_HeritageRankS_KingTanQuest": {
+    "title": "King Tan · Guardian Mural",
+    "kind": "Main quest reference",
+    "need": "8 osmium durian jam, 8 osmium mangosteen jam, 8 osmium mango and 8 osmium lychee",
+    "steps": [
+      "Begin Guardian Mural at the Lake Temple.",
+      "Find King Tan at the northwest Deep Forest. Clear the entrance if blocked.",
+      "Gather the full offering: 8 osmium durian jam, 8 osmium mangosteen jam, 8 osmium mango and 8 osmium lychee. Verify quantities and quality in the journal.",
+      "Carry the full set together and submit it to King Tan, then take the mural piece back to the temple."
+    ],
+    "note": "Matched by descriptive internal ID. Begin at the current journal objective; cached requirements can differ after game updates.",
+    "sources": [
+      {
+        "title": "King Tan · Guardian Mural reference",
+        "url": "https://coralisland.wiki/wiki/King_Tan"
+      }
+    ]
+  },
+  "mq000_HeritageRankS_LadyQuest": {
+    "title": "Lady Lavanna · Guardian Mural",
+    "kind": "Main quest reference",
+    "need": "4 osmium large buffalo milk, 4 osmium fermented buffalo cheese wheels, 4 osmium large century ostrich eggs, 4 osmium large ostrich mayonnaise and 5 dinosaur prints",
+    "steps": [
+      "Begin Guardian Mural at the Lake Temple.",
+      "Find Lady Lavanna at the Savannah Ranch. Clear the entrance if blocked.",
+      "Gather the full offering: 4 osmium large buffalo milk, 4 osmium fermented buffalo cheese wheels, 4 osmium large century ostrich eggs, 4 osmium large ostrich mayonnaise and 5 dinosaur prints. Verify quantities and quality in the journal.",
+      "Carry the full set together and submit it to Lady Lavanna, then take the mural piece back to the temple."
+    ],
+    "note": "Matched by descriptive internal ID. Begin at the current journal objective; cached requirements can differ after game updates.",
+    "sources": [
+      {
+        "title": "Lady Lavanna · Guardian Mural reference",
+        "url": "https://www.coralisland.wiki/wiki/Lady_Lavanna"
+      }
+    ]
+  },
+  "mq000_HeritageRankS_PandazenQuest": {
+    "title": "Pandazen · Guardian Mural",
+    "kind": "Main quest reference",
+    "need": "4 popiah, 4 es doger, 4 herbed tempeh and 4 jackfruit casserole",
+    "steps": [
+      "Begin Guardian Mural at the Lake Temple.",
+      "Find Pandazen at the Bamboo Forest north of the Bath House. Clear the entrance if blocked.",
+      "Gather the full offering: 4 popiah, 4 es doger, 4 herbed tempeh and 4 jackfruit casserole. Verify quantities and quality in the journal.",
+      "Carry the full set together and submit it to Pandazen, then take the mural piece back to the temple."
+    ],
+    "note": "Matched by descriptive internal ID. Begin at the current journal objective; cached requirements can differ after game updates.",
+    "sources": [
+      {
+        "title": "Pandazen · Guardian Mural reference",
+        "url": "https://www.coralisland.wiki/wiki/Pandazen"
+      }
+    ]
+  },
+  "mq000_HeritageRankS_SlimeQuest": {
+    "title": "Master Slime · Guardian Mural",
+    "kind": "Main quest reference",
+    "need": "4 artifacts, 4 fossils, a Plop backpack, a Hoarder ring and a sturdy computer",
+    "steps": [
+      "Begin Guardian Mural at the Lake Temple.",
+      "Find Master Slime at the forest temple north of the Ranch, behind the blocked door with three golden bowls. Clear the entrance if blocked.",
+      "Gather the full offering: 4 artifacts, 4 fossils, a Plop backpack, a Hoarder ring and a sturdy computer. Verify quantities and quality in the journal.",
+      "Carry the full set together and submit it to Master Slime, then take the mural piece back to the temple."
+    ],
+    "note": "Matched by descriptive internal ID. Begin at the current journal objective; cached requirements can differ after game updates.",
+    "sources": [
+      {
+        "title": "Master Slime · Guardian Mural reference",
+        "url": "https://www.coralisland.wiki/wiki/Master_Slime"
+      }
+    ]
+  },
+  "mq000_HeritageRankS_Tutorial": {
+    "title": "Guardian Mural",
+    "kind": "Internal progression helper",
+    "need": "Four guardian mural pieces",
+    "steps": [
+      "Activate the town-rank-S goal and visit the Lake Temple the following day.",
+      "Meet the four guardians using the mural’s location clues.",
+      "Gather each guardian’s complete requested offering and exchange it for a mural piece.",
+      "Complete all four Guardian Mural offerings at the temple."
+    ],
+    "note": "Internal helper for this progression system. It may not appear as a separate journal quest; follow the visible related quest.",
+    "sources": [
+      {
+        "title": "Guardian Mural reference",
+        "url": "https://coralisland.wiki/wiki/Guardian_Mural"
+      }
+    ]
+  },
+  "mq000_HeritageRankS_Handler": {
+    "title": "Guardian Mural",
+    "kind": "Internal progression helper",
+    "need": "Four guardian mural pieces",
+    "steps": [
+      "Activate the town-rank-S goal and visit the Lake Temple the following day.",
+      "Meet the four guardians using the mural’s location clues.",
+      "Gather each guardian’s complete requested offering and exchange it for a mural piece.",
+      "Complete all four Guardian Mural offerings at the temple."
+    ],
+    "note": "Internal helper for this progression system. It may not appear as a separate journal quest; follow the visible related quest.",
+    "sources": [
+      {
+        "title": "Guardian Mural reference",
+        "url": "https://coralisland.wiki/wiki/Guardian_Mural"
+      }
+    ]
+  },
+  "mq000_AttractionRankS_Tracker": {
+    "title": "Town attraction development",
+    "kind": "Internal progression helper",
+    "need": "Construction funds and project materials",
+    "steps": [
+      "Activate the town-rank-S goal.",
+      "Inspect the recreation-center/attraction project and its contribution requirements.",
+      "Supply the requested materials and funds, then allow the construction time shown by the project.",
+      "Follow the town attraction objective through ten completed attractions. Cached project materials are listed below."
+    ],
+    "note": "Internal helper for this progression system. It may not appear as a separate journal quest; follow the visible related quest.",
+    "sources": [
+      {
+        "title": "Town attraction development reference",
+        "url": "https://coralisland.wiki/wiki/Starlet_Town_Attraction"
+      }
+    ]
+  },
+  "mq000_MuseumRankS_Handler": {
+    "title": "Dino Prints",
+    "kind": "Internal progression helper",
+    "need": "All fossil donations and materials for 10 holograms",
+    "steps": [
+      "Complete the fossil collection and activate the town-rank-S goal.",
+      "Enter the museum to trigger the hologram project introduction.",
+      "Inspect a hologram’s requirements and collect the specified dinosaur prints and other materials.",
+      "Complete all ten holograms. Refer to the cached offerings reference below for available material lists."
+    ],
+    "note": "Internal helper for this progression system. It may not appear as a separate journal quest; follow the visible related quest.",
+    "sources": [
+      {
+        "title": "Dino Prints reference",
+        "url": "https://coralisland.wiki/wiki/Dino_Prints"
+      }
+    ]
+  }
+}

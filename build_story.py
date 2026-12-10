@@ -1,0 +1,56 @@
+from pathlib import Path
+import json,re,html,collections
+root=Path(__file__).parent;load=lambda n:json.loads((root/n).read_text());esc=html.escape
+save=load('story-save.json');en=load('game-en.json');catalog=load('achievements.json');saved={a['achievementId'].lower():a for a in save['achievements']}
+meta=load('detailed-data.json')['meta']
+museum={c['key']:c for c in load('detailed-data.json')['categories']};lookup={'museumartifact':'ARTIFACT','museumgems':'GEM','museumdinosaurs':'FOSSIL','museumbugs':'BUG','museumfish':'FISH','museumseacritter':'OCEAN_CRITTER'}
+rows=[];achievements=[]
+known={c['id'].lower() for c in catalog}
+for k,a in saved.items():
+ if k not in known:catalog.append({'id':a['achievementId'],'title':a['achievementId'],'description':'Requirement not present in the offline reference catalog.'})
+for c in catalog:
+ a=saved.get(c['id'].lower(),dict(isCompleted=False,progress=0,completedDate=dict(day=0,year=0,season='None')));name=en.get(c['title'],c['title']);desc=en.get(c['description'],c['description']);p=a['progress'];assert 0<=p<=1.001
+ detail='';key=c['id'].lower()
+ if key in lookup:
+  items=[i for i in museum[lookup[key]]['items'] if i['donated'] is not None];count=sum(i['donated'] for i in items);detail=f'{count}/{len(items)} donated · {len(items)-count} remaining'
+ elif key=='museumall':
+  items=[i for c in museum.values() for i in c['items'] if i['donated'] is not None];count=sum(i['donated'] for i in items);detail=f'{count}/{len(items)} donated · {len(items)-count} remaining'
+ if p>=.999 and not a['isCompleted']:detail+=' · Saved progress is full; completion flag remains false'
+ date=a['completedDate'];when=f"{date['season'].split('::')[-1]} {date['day']}, Year {date['year']}" if a['isCompleted'] and not date['season'].endswith('None') else '—'
+ achievements.append({'name':name,'description':desc,'id':c['id'],'complete':a['isCompleted'],'progress':p,'detail':detail,'when':when})
+for a in sorted(achievements,key=lambda a:(a['complete'],-a['progress'],a['name'])):
+ rows.append(f'<tr data-status="{"complete" if a["complete"] else "remaining"}" data-search="{esc((a["name"]+" "+a["description"]).lower())}"><th>{esc(a["name"])}<small>{esc(a["id"])}</small></th><td>{esc(a["description"])}<small>{esc(a["detail"])}</small></td><td>{"Complete" if a["complete"] else "Remaining"}</td><td><progress value="{a["progress"]}" max="1"></progress> {a["progress"]:.1%}</td><td>{esc(a["when"])}</td></tr>')
+def readable(k):
+ s=re.sub(r'^(mq|sq|ut)\d*_?','',k);s=re.sub(r'(?<=[a-z])(?=[A-Z])',' ',s);return s.replace('_',' ').replace('v2','').replace('V3','').strip() or k
+questmap={}
+for q in save['questMaps']:
+ for k,v in q.items():
+  if k in questmap:assert questmap[k]==v
+  questmap[k]=v
+labels={'mq000_GoddessOfFlowers':'Goddess of Flowers','mq000_GoddesRegainsFullPower':'Goddess regains full power','mq_OneOfUs':'One of Us','mq_SolarEnergyV3':'Solar energy quest','mq_MerfolkResupply':'Resupply Merfolk Kingdom','FreeWaterGiant':'Free the Water Giant','mq013_RoadToRankA':'Road to Rank A','mq_rebuildMerfolkKingdomv2':'Rebuild Merfolk Kingdom','mq_oracleRitual':'Oracle ritual'}
+selected={k:v for k,v in questmap.items() if (k.startswith('mq') or k=='FreeWaterGiant') and not any(t in k for t in ['Handler','Tracker','helper'])}
+counts=collections.Counter(v.split('::')[-1] for v in selected.values())
+qrows=[]
+for k,v in sorted(selected.items(),key=lambda kv:({'Active':0,'Inactive':1,'Completed':2}.get(kv[1].split('::')[-1],3),kv[0])):
+ state=v.split('::')[-1];name=labels.get(k,readable(k));note={'Active':'Check the current objective in your quest journal.','Inactive':'Stored as inactive. Prerequisites or activation remain unverified.','Completed':'Completion recorded in this save.'}.get(state,'Stored state: '+state)
+ qrows.append(f'<tr><th>{esc(name)}<small>{esc(k)}</small></th><td class="{state.lower()}">{state}</td><td>{note}</td></tr>')
+raw=''.join(f'<tr><td>{esc(k)}</td><td>{v.split("::")[-1]}</td></tr>' for k,v in sorted(questmap.items()))
+page='''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Coral Ledger · Story and achievements</title><style>
+:root{font-family:'Atkinson Hyperlegible Next','Segoe UI',sans-serif;color-scheme:dark;background:#0a1921;color:#edf5f4}*{box-sizing:border-box}body{margin:0}main{max-width:1800px;margin:auto;padding:16px}nav{display:flex;gap:18px;border-bottom:1px solid #34505d;padding:8px 0}a{color:#92dfca}h1{font-size:26px;margin:12px 0 5px}h2{font-size:18px;margin:4px 0 8px}p,li{font-size:14px;line-height:1.45;color:#b6ccd4;margin:6px 0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.stats div,section{background:#142c36;border:1px solid #304b58;border-radius:5px;padding:10px}.stats b{display:block;font-size:25px;color:#94e2cb}.stats span{font-size:13px}section{margin:10px 0}.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}.split section{margin:0}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px 8px;border-bottom:1px solid #2e4955;text-align:left;vertical-align:top}th{font-weight:500}small{display:block;color:#95b2bf;font-size:12px;margin-top:3px}thead{position:sticky;top:0;background:#1d3945}.scroll{overflow:auto;max-height:650px}progress{width:120px;height:7px;accent-color:#8fdec8}.filters{display:flex;gap:10px;align-items:center;margin:8px 0}input,select{font:inherit;padding:7px;background:#1a3541;color:white;border:1px solid #46606c;border-radius:4px}input{width:320px;max-width:100%}.active{color:#f2c883}.completed{color:#90dfc4}.inactive{color:#9eb5bf}footer{font-size:13px;color:#acc4ce}summary{cursor:pointer;padding:6px 0}ul{padding-left:20px}.note{border-left:3px solid #edbf73;padding-left:10px}@media(max-width:800px){main{padding:10px}.split{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.filters{flex-wrap:wrap}}
+</style><main><nav><a href="index.html">Collection dashboard</a><a href="planner.html">Day planner</a><strong>Story & achievements</strong></nav><h1>Coral Ledger · Story & achievements</h1><p>__FARM__ farm · __DATE__ · saved __SAVED__ · story and late-game spoilers</p><div class="stats"><div><b>__ACHDONE__ / __ACHTOTAL__</b><span>Achievements completed · __ACHPERCENT__</span></div><div><b>__ACHLEFT__</b><span>Achievements remaining</span></div><div><b>__ACTIVE__</b><span>Active main-story records shown</span></div><div><b>__COMPLETED__ / __TOTAL__</b><span>Main-story records marked completed</span></div></div><div class="split"><section><h2>Story focus</h2>__FOCUS__<p><a href="index.html">Offering progress</a></p></section><section><h2>How to read these records</h2><p>The save marks __ACHDONE__ achievements completed. Steam account unlocks have not been queried.</p><p class="note">Saved achievement progress can differ from observed museum donations. Completion flags are preserved, and the table shows independently counted museum progress. __DISCREPANCY__</p><p>Main-story counts cover the stored records listed below. They are not a percentage of the entire narrative. Hidden prerequisites, future quests and internal handlers make a global story percentage unreliable. Quest names derived from internal identifiers are descriptive labels.</p></section></div><section><h2>Achievements · requirements and remaining progress</h2><div class="filters"><label for="search">Search</label><input id="search" type="search" placeholder="Achievement or requirement"><label for="status">Status</label><select id="status"><option value="all">All __ACHTOTAL__</option><option value="remaining" selected>Remaining</option><option value="complete">Completed</option></select><span id="count" aria-live="polite"></span></div><div class="scroll"><table><thead><tr><th>Achievement</th><th>Requirement / observed progress</th><th>Status</th><th>Saved progress</th><th>Completed date</th></tr></thead><tbody id="achievements">__ACHIEVEMENTS__</tbody></table></div></section><section><h2>Main-story quest records</h2><p>Active records appear first, followed by inactive and completed records. Inactive status alone does not establish the next unlock requirement.</p><div class="scroll"><table><thead><tr><th>Quest / milestone</th><th>Saved state</th><th>Interpretation</th></tr></thead><tbody>__QUESTS__</tbody></table></div></section><section><details><summary>All __RAWCOUNT__ stored quest records, including side quests and internal helpers</summary><div class="scroll"><table><thead><tr><th>Internal quest ID</th><th>Saved state</th></tr></thead><tbody>__RAW__</tbody></table></div></details></section><footer><p>Achievement names and requirements use the English game localization and the cached Coral Guide catalog. Status and progress come from achievementSaveData; quest states come from the world and player quest maps. Progress is a snapshot and may differ from the in-game journal after further play.</p><p><a href="https://github.com/koenigderluegner/coral-island-guide/blob/main/packages/guide/src/assets/live/database/achievements.json">Achievement catalog</a> · <a href="https://github.com/koenigderluegner/coral-island-guide/blob/main/packages/guide/src/assets/live/database/i18n/en.json">English localization</a></p></footer></main><script>const search=document.getElementById('search'),status=document.getElementById('status');function filter(){let n=0;for(const row of document.querySelectorAll('#achievements tr')){row.hidden=!(row.dataset.search.includes(search.value.toLowerCase())&&(status.value==='all'||row.dataset.status===status.value));if(!row.hidden)n++}document.getElementById('count').textContent=n+' achievements'}search.addEventListener('input',filter);status.addEventListener('change',filter);filter();</script></html>'''
+for key,value in {'__ACTIVE__':counts['Active'],'__COMPLETED__':counts['Completed'],'__TOTAL__':len(selected),'__ACHIEVEMENTS__':''.join(rows),'__QUESTS__':''.join(qrows),'__RAWCOUNT__':len(questmap),'__RAW__':raw}.items():page=page.replace(key,str(value))
+done=sum(a['complete'] for a in achievements);total=len(achievements)
+focus='<ul>'+''.join('<li>'+esc(labels.get(k,readable(k)))+'</li>' for k,v in selected.items() if v.endswith('::Active'))+'</ul>' if counts['Active'] else '<p>No main-story records are marked active in this save.</p>'
+full=sum(a['progress']>=.999 and not a['complete'] for a in achievements)
+for key,value in {'__ACHDONE__':done,'__ACHTOTAL__':total,'__ACHLEFT__':total-done,'__ACHPERCENT__':f'{done/total:.1%}' if total else '0%','__FOCUS__':focus,'__DISCREPANCY__':f'{full} records show full progress with an incomplete flag.'}.items():page=page.replace(key,str(value))
+from render_meta import fill_meta
+page=fill_meta(page,meta)
+from quest_guides import inject_guides
+page=inject_guides(page,questmap)
+(root/'story.html').write_text(page)
+for file in ['index.html','planner.html']:
+ p=root/file;s=p.read_text()
+ if 'href="story.html"' not in s:s=s.replace('</nav>','<a href="story.html" target="_blank" rel="noopener">Story & achievements</a></nav>',1)
+ p.write_text(s)
+(root/'story-progress.json').write_text(json.dumps({'achievements':achievements,'mainQuestRecords':selected,'counts':counts},indent=2))
+print('Built story tab.',counts,'main records',len(selected),'all records',len(questmap))
